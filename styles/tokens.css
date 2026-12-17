@@ -4,7 +4,8 @@
  * or var(--token). Never inline hex values in components.
  */
 
-:root {
+:root,
+[data-theme="light"] {
   color-scheme: light;
 
   /* Surfaces */
@@ -58,6 +59,9 @@
   /* Depth: hairlines only; one shadow for floating layers */
   --shadow-float: rgba(0, 0, 0, 0.18) 0 8px 30px;
   --frost: rgb(247 247 244 / 0.8);
+
+  /* Brand board outer canvas (/brand only) */
+  --board: #121211;
 
   /* Radii */
   --radius-control: 8px;

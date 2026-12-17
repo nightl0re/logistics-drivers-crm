@@ -1,6 +1,6 @@
 # Driver CRM — Plan
 
-**Status:** Draft, waiting for approval · **Date:** 2026-12-17 · **Owner:** Iskandar
+**Status:** Approved 2026-12-17 (free-tier setup) · **Date:** 2026-12-17 · **Owner:** Iskandar
 
 This plan reflects the answers given on 2026-12-17. Research behind each decision is in [`RESEARCH.md`](./RESEARCH.md); the big decisions are in [`adr/`](./adr) as *Proposed* ADRs. Nothing here is built yet.
 
@@ -163,19 +163,19 @@ Each phase ends with: lint + typecheck + tests green, `docs/reviews/phase-N.md`,
 
 ---
 
-## 7. Accounts, keys, monthly cost (estimate)
+## 7. Accounts, keys, monthly cost
 
-| Service | Why | Plan | ≈ Cost |
-|---|---|---|---|
-| Supabase | DB, auth, storage, realtime | **Pro** (Free pauses after a week of inactivity; no daily backups) | $25/mo |
-| Vercel | Hosting | **Pro** (Hobby is for non-commercial use only) | $20/mo per deploying member |
-| Anthropic API | Screenshot reading | pay-as-you-go | **$2–$90/mo** depending on model (ADR-0003) |
-| Resend (or any SMTP) | Invite/reset emails (Supabase's built-in mailer is heavily rate-limited) | Free tier | $0 |
-| Google Cloud project | Sheets bridge (Picker + OAuth client) | Free | $0 |
+**Free-first** (approved 2026-12-17). Upgrade triggers are in ADR-0001.
 
-`.env.example` will list: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (server only), `ANTHROPIC_API_KEY`, `EXTRACTION_MODEL`, `CRON_SECRET`, `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, `NEXT_PUBLIC_GOOGLE_API_KEY`, `NEXT_PUBLIC_GOOGLE_APP_ID`. The README will say exactly where each one comes from.
+| Service | Why | Plan now | Cost now | Later |
+|---|---|---|---|---|
+| Supabase | DB, auth, storage, realtime | Free | $0 | Pro $25/mo (backups, no pausing) |
+| Vercel | Hosting | Hobby | $0 | Pro $20/mo before full rollout |
+| Anthropic API | Screenshot reading | pay-as-you-go, Haiku 5.5 | ≈ $2/mo | stronger model if accuracy needs it |
+| Email | — | not needed: invite/reset links are shared by chat | $0 | — |
+| Google Cloud project | Sheets bridge (Picker + OAuth client) | Free | $0 | — |
 
----
+`.env.example` lists every variable. README says where each comes from.
 
 ## 8. Risks
 
@@ -191,9 +191,6 @@ Each phase ends with: lint + typecheck + tests green, `docs/reviews/phase-N.md`,
 
 ---
 
-## 9. Open questions (small)
+## 9. Decisions on the open questions (2026-12-17)
 
-1. **Load type values.** "Amazon only" (a customer) and "Power only" (an equipment set-up) can overlap — an Amazon load is often power only. Keep the three values as one choice, or split into two fields (Customer: Amazon/Mixed · Trailer: Power only/Own trailer)? *Default: one field, your three values.*
-2. **Re-applied event.** OK to add a `re_applied` line to the driver's timeline (no other change)? *Default: yes.*
-3. **Timezone.** Is Central (Chicago) right for the office? *Default: yes.*
-4. **Extraction model.** Opus 5.5 (most accurate, ≈ $0.04/image) or Haiku 5.5 (≈ $0.001/image)? *Default: Opus 5.5, switchable by env var; I'll compare both on your real screenshots in Phase 2 and show you the numbers.*
+Accepted defaults: Load type is one field (Amazon only · Power only · Mixed); a `re_applied` line is added to the timeline; workspace timezone America/Chicago; extraction model Haiku 5.5 (free-first), compared against stronger models in Phase 2.

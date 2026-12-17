@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils/cn";
-import type { Database } from "@/lib/supabase/database.types";
+import type { PillColor } from "@/lib/statuses/colors";
 
-export type PillColor = Database["public"]["Enums"]["pill_color"];
+export type { PillColor };
 
 // Literal class names so Tailwind can see them. Colors come from tokens.css.
 const PILL_CLASSES: Record<PillColor, string> = {
@@ -17,8 +17,6 @@ const PILL_CLASSES: Record<PillColor, string> = {
   rose: "bg-[var(--pill-rose)] text-[var(--pill-rose-ink)]",
   danger: "bg-[var(--pill-danger)] text-[var(--pill-danger-ink)]",
 };
-
-export const PILL_COLORS = Object.keys(PILL_CLASSES) as PillColor[];
 
 /** Pipeline status / import progress pill. Never use as a button. */
 export function StatusPill({

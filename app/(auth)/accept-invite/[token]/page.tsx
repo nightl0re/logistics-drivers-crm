@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { hashToken } from "@/lib/auth/tokens";
 import { AuthCard } from "@/components/auth/auth-card";
@@ -12,6 +13,7 @@ const TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 
 async function InviteBody({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
+  await connection();
   const invitation = TOKEN_PATTERN.test(token)
     ? (
         await createAdminClient()

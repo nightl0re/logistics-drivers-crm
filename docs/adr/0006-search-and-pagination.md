@@ -1,5 +1,5 @@
 # ADR-0006: Search & pagination at scale
-**Status:** Proposed   **Date:** 2026-12-17   **Deciders:** Iskandar
+**Status:** Accepted   **Date:** 2026-12-17   **Deciders:** Iskandar
 
 ## Context
 The drivers list must respond in under 300 ms (server) at 50,000 drivers. Recruiters search by partial name, last digits of a phone, part of an email, or a word from notes, often with typos, combined with filters (status, recruiter, carrier, follow-up due/overdue, source).

@@ -221,7 +221,12 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "set_default_status":
+{ Args: { "p_status_id": string }; Returns: undefined
+                           },
+"swap_status_positions":
+{ Args: { "p_a": string,"p_b": string }; Returns: undefined
+                           }
           }
           Enums: {
             "activity_kind": "created"|"imported"|"re_applied"|"restored"|"deleted"|"status_changed"|"assigned"|"carrier_changed"|"follow_up_set"|"contacted"|"field_updated"|"note"|"call"|"sms","cdl_class": "A"|"B"|"none"|"unknown","driver_type": "owner_operator"|"company_driver"|"unknown","load_type": "amazon_only"|"power_only"|"mixed"|"unknown","member_role": "owner"|"admin"|"recruiter","pill_color": "stone"|"fog"|"blue"|"mint"|"peach"|"green"|"lavender"|"sky"|"gold"|"rose"|"danger","status_category": "open"|"won"|"lost"

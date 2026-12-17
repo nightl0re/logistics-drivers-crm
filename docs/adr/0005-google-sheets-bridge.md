@@ -1,5 +1,5 @@
 # ADR-0005: Google Sheets import/export approach
-**Status:** Proposed   **Date:** 2026-12-17   **Deciders:** Iskandar
+**Status:** Accepted   **Date:** 2026-12-17   **Deciders:** Iskandar
 
 ## Context
 Existing driver lists live in many Google Sheets owned by personal Gmail and company Google accounts. We need a one-time migration into the base (with dedup) and an ongoing "Export to Google Sheets" of the current view. Phones in Sheets often arrive as numbers or in scientific notation (`1.2345678901E+10`). Broad Google scopes trigger Google's app verification and an "unverified app" warning.

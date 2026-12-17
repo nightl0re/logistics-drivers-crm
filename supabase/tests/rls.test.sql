@@ -1,7 +1,7 @@
 -- RLS and integrity tests. Run with: npm run test:db
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(28);
+select plan(32);
 
 -- ---------------------------------------------------------------------------
 -- Fixtures (as the postgres superuser)
@@ -187,6 +187,33 @@ select pg_temp.login('a0000000-0000-0000-0000-00000000000a');
 select throws_ok(
   $$ update public.memberships set role = 'admin' where user_id = 'a0000000-0000-0000-0000-00000000000a' $$,
   '23514', null, 'the last owner cannot demote themselves');
+reset role;
+
+-- ---------------------------------------------------------------------------
+-- Status RPCs respect the same rules as direct writes
+-- ---------------------------------------------------------------------------
+select pg_temp.login('b0000000-0000-0000-0000-00000000000c');
+select throws_ok(
+  $$ select public.set_default_status((select id from a_status_ids order by id desc limit 1)) $$,
+  'P0002', null, 'B recruiter cannot set the default status of A');
+reset role;
+
+select pg_temp.login('a0000000-0000-0000-0000-00000000000c');
+select throws_ok(
+  $$ select public.set_default_status((select id from a_status_ids order by id desc limit 1)) $$,
+  '42501', null, 'recruiter cannot change the default status');
+reset role;
+
+select pg_temp.login('a0000000-0000-0000-0000-00000000000b');
+select public.set_default_status((select id from a_status_ids order by id desc limit 1));
+select is(
+  (select array_agg(id) from public.statuses where workspace_id = 'aaaaaaaa-0000-0000-0000-000000000000' and is_default),
+  (select array_agg(id) from (select id from a_status_ids order by id desc limit 1) t),
+  'admin sets the default status, and only one status is default');
+select lives_ok(
+  $$ select public.swap_status_positions((select id from a_status_ids order by id limit 1),
+                                         (select id from a_status_ids order by id desc limit 1)) $$,
+  'admin can reorder statuses');
 reset role;
 
 select * from finish();

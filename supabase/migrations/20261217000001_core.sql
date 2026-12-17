@@ -449,6 +449,11 @@ revoke all on all functions in schema public from anon;
 alter default privileges in schema public revoke all on tables from anon;
 alter default privileges in schema public revoke all on functions from anon;
 
+-- Explicit grants (hosted projects may not auto-expose new tables). RLS still
+-- decides which rows each signed-in user can touch.
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant all on all tables in schema public to service_role;
+
 -- Column-level: users may only edit their own display name.
 revoke update on public.profiles from authenticated;
 grant update (full_name) on public.profiles to authenticated;

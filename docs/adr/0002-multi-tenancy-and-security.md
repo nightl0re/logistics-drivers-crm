@@ -1,5 +1,5 @@
 # ADR-0002: Multi-tenancy & security model
-**Status:** Proposed   **Date:** 2026-12-17   **Deciders:** Iskandar
+**Status:** Accepted   **Date:** 2026-12-17   **Deciders:** Iskandar
 
 ## Context
 The original brief had each carrier (Isola, 2131, AKM) as a separate tenant. After discussion: Isola is gone, and the recruiting team works for **all** carriers from one pool. A driver enters without a carrier and is later assigned to 2131 Transportation, AKM or C&D Small. Every recruiter sees every driver. Requirements still include "enforce access in the database, not just the UI", and roles `owner/admin/recruiter` where recruiters cannot change roles.

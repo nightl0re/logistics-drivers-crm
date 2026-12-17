@@ -1,5 +1,5 @@
 # ADR-0004: Deduplication strategy
-**Status:** Proposed   **Date:** 2026-12-17   **Deciders:** Iskandar
+**Status:** Accepted   **Date:** 2026-12-17   **Deciders:** Iskandar
 
 ## Context
 "Same phone = same driver" across the whole team. Drivers re-apply through different lead forms, sometimes with a different email or a differently formatted phone. When a driver who is already in the base applies again, **nothing on the driver changes**: the recruiter sees who has the driver and can open the history. Two recruiters may import the same driver at the same moment.

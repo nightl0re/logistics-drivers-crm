@@ -6,7 +6,8 @@ const css = readFileSync(join(__dirname, "../../styles/tokens.css"), "utf8");
 
 /** Variables declared in the light :root block (the first block in the file). */
 function lightTokens(): Record<string, string> {
-  const block = css.slice(css.indexOf(":root {"), css.indexOf("}", css.indexOf(":root {")));
+  const start = css.indexOf(":root,");
+  const block = css.slice(start, css.indexOf("}", start));
   const out: Record<string, string> = {};
   for (const match of block.matchAll(/--([\w-]+):\s*([^;]+);/g)) out[match[1]] = match[2].trim();
   return out;

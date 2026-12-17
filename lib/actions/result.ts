@@ -26,6 +26,7 @@ export function zodFieldErrors(error: z.ZodError): Record<string, string> {
 /** Turns unexpected errors into a safe message; never leaks internals to the client. */
 export function toFailure(error: unknown): ActionResult<never> {
   if (error instanceof AuthorizationError) return fail(error.message);
+  if (error instanceof z.ZodError) return fail(error.issues[0]?.message ?? "Check your input.");
   console.error(error);
   return fail("Something went wrong. Try again.");
 }

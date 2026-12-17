@@ -1,11 +1,22 @@
 # ADR-0001: Backend & hosting
-**Status:** Proposed   **Date:** 2026-12-17   **Deciders:** Iskandar
+**Status:** Accepted   **Date:** 2026-12-17   **Deciders:** Iskandar
 
 ## Context
 The team needs one shared, global database that every recruiter uses live, from office laptops and phones. We need Postgres-grade constraints (unique phone per workspace), row-level security enforced in the database, file storage for screenshots, auth with email + password, and live updates. The team has no dedicated ops person, and Iskandar has shipped on Vercel before. Load: a handful of recruiters, 50–100 screenshots per day, tens of thousands of drivers over time.
 
 ## Decision
-**Supabase (Pro plan) for Postgres, Auth, Storage and Realtime; Vercel (Pro plan) for the Next.js app.** One Supabase project in a US region close to the Vercel functions (us-east-1 / iad1).
+**Supabase for Postgres, Auth, Storage and Realtime; Vercel for the Next.js app.** One Supabase project in a US region close to the Vercel functions (us-east-1 / iad1).
+
+**Start on the free tiers** (Iskandar, 2026-12-17: "can I make it free?"), and upgrade when one of the triggers below is hit:
+
+| Free-tier limit | Why it's fine to start | Upgrade trigger |
+|---|---|---|
+| Supabase Free pauses after ~7 days with no activity | The team uses it every working day | Any pause, or before going fully live |
+| Supabase Free has no daily backups | v1 data can be re-exported to CSV/Sheets (Phase 4b) | > 1,000 real drivers in the base → Pro ($25/mo) |
+| Supabase Free: 500 MB database, 1 GB storage | 50k drivers ≈ 100 MB; screenshots are compressed in the browser and deleted after 15 days (≈ 150 MB) | Storage > 70 % |
+| Vercel Hobby is meant for non-commercial use | Fine for building and piloting | Before the whole team depends on it → Pro ($20/mo), or move hosting |
+| Email | Invite and password-reset links are copied by an admin and sent by chat, so no email provider is needed | Never required |
+| Anthropic API has no free tier | Default model Haiku 5.5 ≈ $0.001 per screenshot ≈ $2/month | Accuracy test in Phase 2 decides |
 
 ## Options Considered
 
@@ -42,7 +53,7 @@ The hardest requirements (DB-enforced tenant isolation, DB-enforced dedup, fast 
 - Revisit: if Realtime fan-out or connection limits become a problem, move list updates to Realtime Broadcast from DB triggers.
 
 ## Action Items
-1. Iskandar creates a Supabase project (Pro, US East) and a Vercel project (Pro) linked to `nightl0re/logistics-drivers-crm`.
-2. Configure custom SMTP (e.g. Resend) in Supabase Auth for invite and reset emails.
-3. Turn off public sign-ups in Supabase Auth.
-4. Add the env vars from `.env.example` to Vercel.
+1. Iskandar creates a Supabase project (Free, US East) and a Vercel project (Hobby) linked to `nightl0re/logistics-drivers-crm`. Steps in README.
+2. Turn off public sign-ups in Supabase Auth (Authentication → Sign In / Providers → "Allow new users to sign up" off).
+3. Add the env vars from `.env.example` to Vercel.
+4. Revisit the upgrade triggers monthly.
