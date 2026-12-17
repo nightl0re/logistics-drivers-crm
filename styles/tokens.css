@@ -1,0 +1,131 @@
+/*
+ * Driver CRM design tokens: the single source of truth.
+ * Components use these through Tailwind utilities (see app/globals.css @theme)
+ * or var(--token). Never inline hex values in components.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --canvas: #f7f7f4;
+  --surface: #ffffff;
+  --surface-soft: #fafaf7;
+  --surface-strong: #e6e5e0;
+  --hairline: #e6e5e0;
+  --hairline-strong: #cfcdc4;
+
+  /* Ink */
+  --ink: #26251e;
+  --body: #5a5852;
+  --muted: #747166; /* brief: #807d72, darkened to pass AA on canvas */
+
+  /* The one accent: highway-sign green (see docs/BRAND.md) */
+  --accent: #0f7a4a;
+  --accent-hover: #0c663d;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3efe8;
+
+  /* Semantic */
+  --danger: #cf2d56;
+  --danger-soft: #f8e1e7;
+  --success: #1f8a65;
+
+  /* Pipeline status pills (statuses and import progress only, never buttons) */
+  --pill-stone: #e6e5e0;
+  --pill-stone-ink: #3d3b33;
+  --pill-fog: #d9d7cf;
+  --pill-fog-ink: #3d3b33;
+  --pill-blue: #9fbbe0;
+  --pill-blue-ink: #1d2f4a;
+  --pill-mint: #9fc9a2;
+  --pill-mint-ink: #1b3a20;
+  --pill-peach: #dfa88f;
+  --pill-peach-ink: #4a2414;
+  --pill-green: #7cc29a;
+  --pill-green-ink: #133823;
+  --pill-lavender: #c0a8dd;
+  --pill-lavender-ink: #33204d;
+  --pill-sky: #a8d0e6;
+  --pill-sky-ink: #173a4d;
+  --pill-gold: #9c661f; /* brief: #c08532, darkened so white text passes AA */
+  --pill-gold-ink: #ffffff;
+  --pill-rose: #e3b3b3;
+  --pill-rose-ink: #4d1f1f;
+  --pill-danger: rgb(207 45 86 / 0.15);
+  --pill-danger-ink: #a3203f;
+
+  /* Depth: hairlines only; one shadow for floating layers */
+  --shadow-float: rgba(0, 0, 0, 0.18) 0 8px 30px;
+  --frost: rgb(247 247 244 / 0.8);
+
+  /* Radii */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --press-scale: 0.97;
+  --press-duration: 120ms;
+}
+
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: #141413;
+  --surface: #1c1c1a;
+  --surface-soft: #222220;
+  --surface-strong: #2c2b28;
+  --hairline: #2e2d2a;
+  --hairline-strong: #3a3935;
+
+  --ink: #f2f1ec;
+  --body: #b9b7ae;
+  --muted: #8d8a80;
+
+  --accent: #3fae7a;
+  --accent-hover: #52bd89;
+  --accent-ink: #0b1f14;
+  --accent-soft: #17301f;
+
+  --danger: #e4577a;
+  --danger-soft: #3a1820;
+  --success: #3fbf8f;
+
+  --pill-danger: rgb(228 87 122 / 0.18);
+  --pill-danger-ink: #f29ab0;
+
+  --frost: rgb(20 20 19 / 0.8);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --canvas: #141413;
+    --surface: #1c1c1a;
+    --surface-soft: #222220;
+    --surface-strong: #2c2b28;
+    --hairline: #2e2d2a;
+    --hairline-strong: #3a3935;
+
+    --ink: #f2f1ec;
+    --body: #b9b7ae;
+    --muted: #8d8a80;
+
+    --accent: #3fae7a;
+    --accent-hover: #52bd89;
+    --accent-ink: #0b1f14;
+    --accent-soft: #17301f;
+
+    --danger: #e4577a;
+    --danger-soft: #3a1820;
+    --success: #3fbf8f;
+
+    --pill-danger: rgb(228 87 122 / 0.18);
+    --pill-danger-ink: #f29ab0;
+
+    --frost: rgb(20 20 19 / 0.8);
+  }
+}
